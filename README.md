@@ -6,7 +6,7 @@ Các thư viện được thử nghiệm:
 
 - [`vi-rs`](https://github.com/ZeroX-DG/vi-rs)
 - [`uvie-rs`](https://github.com/uvie-project/uvie-rs)
-- [`bamboo-core`](https://crates.io/crates/bamboo-core)
+- [`bamboo-core`](https://github.com/bamboo-vi/bamboo-core)
 
 Dự án cũng thử nghiệm các cách tích hợp Bamboo khác nhau: Rust API, FFI và Parallel.
 
