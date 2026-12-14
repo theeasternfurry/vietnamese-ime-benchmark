@@ -8,6 +8,17 @@ publish = false
 vi = "0.8"
 uvie = "3.1.7"
 
+bamboo-core = {
+    version = "0.7.0",
+    default-features = false,
+}
+
+[features]
+default = []
+
+bamboo-parallel = ["bamboo-core/parallel"]
+bamboo-ffi = ["bamboo-core/ffi"]
+
 [dev-dependencies]
 criterion = "0.6"
 

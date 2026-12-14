@@ -1,4 +1,21 @@
 use uvie::{InputMethod, UltraFastViEngine};
+
+pub mod bamboo;
+
+#[cfg(feature = "bamboo-ffi")]
+pub mod bamboo_ffi;
+
+pub use bamboo::transform as bamboo_transform;
+
+#[cfg(feature = "bamboo-ffi")]
+pub use bamboo_ffi::transform as bamboo_ffi_transform;
+
+#[cfg(feature = "bamboo-parallel")]
+pub mod bamboo_parallel;
+
+#[cfg(feature = "bamboo-parallel")]
+pub use bamboo_parallel::transform_batch as bamboo_parallel_transform;
+
 /// vi-rs exposes a batch transformation API.
 pub fn vi_transform(input: &str, method: Method) -> String {
     let definition = match method {
@@ -87,6 +104,29 @@ mod tests {
     fn vni_samples_match_expected_output() {
         for sample in VNI_BASIC.iter().chain(VNI_COMPLEX) {
             assert_sample(*sample, Method::Vni);
+        }
+    }
+
+    #[cfg(feature = "bamboo-ffi")]
+    #[test]
+    fn bamboo_ffi_matches_rust() {
+        let cases = [
+            ("vieetj", Method::Telex),
+            ("tieengs", Method::Telex),
+            ("nghieengs", Method::Telex),
+            ("dduwowngf", Method::Telex),
+            ("viet65", Method::Vni),
+            ("tieng61", Method::Vni),
+            ("nghieng61", Method::Vni),
+            ("d9u7o72ng", Method::Vni),
+        ];
+
+        for (input, method) in cases {
+            assert_eq!(
+                bamboo_ffi_transform(input, method),
+                bamboo_transform(input, method),
+                "Mismatch for input: {input}"
+            );
         }
     }
 }
